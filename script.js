@@ -95,15 +95,8 @@ if (slides.length && navContainer) {
 }
 
 // ============================================
-// Generic horizontal scroll-track helper
-// (used by workshop quicknav + arduino photo gallery)
+// Vertical scroll helper for the Arduino photo gallery
 // ============================================
-function scrollTrack(trackId, dir) {
-    const track = document.getElementById(trackId);
-    if (!track) return;
-    track.scrollBy({ left: dir * 220, behavior: 'smooth' });
-}
-
 function scrollTrackY(trackId, dir) {
     const track = document.getElementById(trackId);
     if (!track) return;
