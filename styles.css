@@ -1130,85 +1130,6 @@ nav {
 .category-title:first-child { margin-top: 0; }
 
 /* ============================================
-   Workshop quicknav (top of regional.html)
-   ============================================ */
-
-.workshop-quicknav-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-    margin-bottom: 0.9rem;
-}
-
-.workshop-quicknav {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 2.8rem;
-}
-
-.quicknav-arrow {
-    background: var(--navy);
-    color: white;
-    border: none;
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1.1rem;
-    line-height: 1;
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-}
-
-.quicknav-arrow:hover { transform: scale(1.08); }
-
-.workshop-quicknav-track {
-    display: flex;
-    gap: 1rem;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-    flex: 1;
-}
-
-.workshop-quicknav-track::-webkit-scrollbar { display: none; }
-
-.quicknav-item {
-    flex: 0 0 180px;
-    text-decoration: none;
-    color: inherit;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border-light);
-    background: white;
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.quicknav-item:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 18px rgba(26,35,50,0.12);
-}
-
-.quicknav-item img {
-    width: 100%;
-    height: 84px;
-    object-fit: cover;
-}
-
-.quicknav-item span {
-    display: block;
-    padding: 0.55rem 0.7rem;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--navy);
-}
-
-/* ============================================
    Workshop cards — 2-up grid, stacked photo grid + info
    ============================================ */
 
@@ -1794,53 +1715,6 @@ nav {
 }
 
 /* ============================================
-   Show-more workshop grid with fade
-   ============================================ */
-
-.workshop-card-grid .workshop-card:nth-child(n+7) {
-    display: none;
-}
-
-.workshop-card-grid.expanded .workshop-card {
-    display: block;
-}
-
-.workshop-list-fade {
-    margin-top: -90px;
-    height: 90px;
-    position: relative;
-    z-index: 2;
-    background: linear-gradient(to bottom, transparent, var(--off-white));
-    pointer-events: none;
-}
-
-.workshop-card-grid.expanded + .workshop-list-fade {
-    display: none;
-}
-
-.show-more-wrap {
-    text-align: center;
-    margin: 0.5rem 0 3rem;
-}
-
-/* Blank placeholder workshop box */
-
-.workshop-card.placeholder-workshop {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 2px dashed var(--border-light);
-    border-left: 2px dashed var(--border-light);
-    background: transparent;
-    box-shadow: none;
-    min-height: 100px;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-align: center;
-}
-
-/* ============================================
    Support links (Amazon wishlist + GoFundMe)
    ============================================ */
 
@@ -2392,99 +2266,126 @@ footer {
     .footer-content { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Workshop cards: keep the photo gallery and copy in a balanced layout. */
+
+
+/* Compact section rhythm keeps more content in view on desktop. */
+@media (min-width: 769px) {
+    .section { padding-block: 4.75rem; }
+    .section-tight { padding-block: 3.5rem; }
+    .about-team-section {
+        padding-block: 4.75rem;
+        gap: 3.5rem;
+    }
+    .section-header { margin-bottom: 2.5rem; }
+}
+
+/* Workshop archive: all current entries are visible without duplicate navigation. */
 .workshop-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
     align-items: stretch;
 }
 
 .workshop-card {
     display: flex;
+    flex-direction: column;
     min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    border-top: 4px solid;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 18px rgba(26, 35, 50, 0.07);
+}
+
+.workshop-card.electrical {
+    border-color: var(--border-light);
+    border-top-color: var(--electrical-blue);
+}
+.workshop-card.biotech {
+    border-color: var(--border-light);
+    border-top-color: var(--biotech-purple);
+}
+.workshop-card.mechanical {
+    border-color: var(--border-light);
+    border-top-color: var(--mechanical-gray);
+}
+.workshop-card.fundraiser {
+    border-color: var(--border-light);
+    border-top-color: var(--involve-gold);
 }
 
 .workshop-photos {
-    flex: 0 0 42%;
-    width: 42%;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+}
+
+.workshop-photo-page {
+    height: 100%;
 }
 
 .workshop-info {
-    flex: 1 1 0;
-    width: auto;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
     min-width: 0;
-    padding: 1.35rem 1.45rem;
+    padding: 1.1rem 1.2rem 1.25rem;
 }
 
 .workshop-info h3 {
-    font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+    font-size: 1.2rem;
     line-height: 1.25;
-    overflow-wrap: normal;
+}
+
+.workshop-date {
+    margin-bottom: 0.6rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
 }
 
 .workshop-description {
-    font-size: 0.96rem;
-    line-height: 1.65;
+    font-size: 0.9rem;
+    line-height: 1.55;
     overflow-wrap: break-word;
     hyphens: auto;
 }
 
 .workshop-materials {
-    justify-content: flex-start;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 0.85rem;
 }
 
-.workshop-card-grid.expanded .workshop-card:not(.placeholder-workshop) {
-    display: flex;
+.workshop-materials .btn {
+    width: 100%;
+    justify-content: center;
 }
 
-.workshop-card-grid.expanded .workshop-card.placeholder-workshop {
-    display: none;
+.workshop-grid-intro {
+    max-width: 680px;
+    margin: -0.9rem 0 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
 }
 
 @media (max-width: 1100px) {
     .workshop-card-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 980px;
-        margin-inline: auto;
-        gap: 1.25rem;
-    }
-
-    .workshop-photos {
-        flex-basis: 40%;
-        width: 40%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
     }
 }
 
-@media (max-width: 640px) {
-    .workshop-card {
-        flex-direction: column;
+@media (max-width: 700px) {
+    .workshop-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
     }
 
-    .workshop-photos {
-        flex: 0 0 auto;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-    }
-
-    .workshop-info {
-        width: 100%;
-        padding: 1.1rem 1.15rem 1.25rem;
-    }
-
-    .workshop-info h3 {
-        font-size: clamp(1.15rem, 5vw, 1.35rem);
-    }
-
-    .workshop-description {
-        font-size: 0.96rem;
-    }
-
-    .workshop-materials {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .workshop-materials .btn {
-        width: 100%;
-        justify-content: center;
-    }
+    .workshop-photos { aspect-ratio: 16 / 9; }
+    .workshop-grid-intro { margin-top: -0.5rem; }
 }
