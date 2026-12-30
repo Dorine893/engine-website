@@ -2286,3 +2286,108 @@ footer {
     .person-grid { grid-template-columns: 1fr; }
     .team-row .team-member { width: 130px; }
 }
+
+
+/* Mobile layout refinements */
+@media (max-width: 640px) {
+    html { scroll-padding-top: 4.25rem; }
+    body { overflow-x: hidden; }
+    img, video, iframe { max-width: 100%; }
+
+    .nav-container { min-height: 64px; padding: 0.7rem 1.15rem; }
+    .logo { font-size: 1.35rem; }
+    .nav-toggle { min-width: 44px; min-height: 44px; justify-content: center; }
+    .nav-links {
+        top: 64px;
+        max-height: calc(100vh - 64px);
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        padding: 0.5rem 1.15rem 1.25rem;
+        box-shadow: 0 16px 24px rgba(26, 35, 50, 0.12);
+    }
+    .nav-links > li > a { min-height: 48px; display: flex; align-items: center; }
+    .nav-dropdown .dropdown-menu { padding: 0 0 0.5rem 0.75rem; }
+    .nav-dropdown .dropdown-menu a { padding: 0.65rem 0.5rem; }
+    .nav-dropdown .dropdown-menu small { margin-top: 0.15rem; }
+    .nav-cta { justify-content: center; }
+
+    .hero {
+        height: auto;
+        min-height: 0;
+        margin-top: 64px;
+        padding: clamp(2.75rem, 8vh, 4.5rem) 0 4rem;
+    }
+    .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+        padding: 0 1.25rem;
+    }
+    .hero-left h1 { font-size: clamp(2.75rem, 13vw, 4rem); margin-bottom: 0.6rem; }
+    .hero-left p { font-size: 1.08rem; line-height: 1.5; }
+    .hero-left .hero-desc { font-size: 0.98rem; margin: 0.75rem 0 1.3rem; }
+    .hero-buttons { flex-wrap: wrap; gap: 0.7rem; margin-top: 1.1rem; }
+    .hero-buttons .btn { flex: 1 1 10rem; justify-content: center; text-align: center; }
+    .hero-right { gap: 0.75rem; }
+    .stat-card { padding: 1rem 0.65rem; }
+    .stat-number { font-size: clamp(1.8rem, 8vw, 2.35rem); }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.4; }
+    .slideshow-nav { bottom: 0.9rem; gap: 7px; }
+    .slide-dot { width: 7px; height: 7px; }
+
+    .about-team-section { padding: 3.5rem 1.25rem; gap: 2.75rem; }
+    .about-content h2 { font-size: clamp(1.8rem, 8vw, 2.2rem) !important; line-height: 1.15; }
+    .about-content p { font-size: 0.98rem; line-height: 1.7; }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 0.8rem; }
+    .team-photo { width: 68px; height: 68px; }
+    .team-name { font-size: 0.86rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .team-role { font-size: 0.78rem; line-height: 1.4; }
+    .team-cta { margin-top: 1.5rem; }
+
+    .section { padding: 3.5rem 1.25rem; }
+    .section-tight { padding: 2.75rem 1.25rem; }
+    .section-compact { padding: 1.75rem 1rem; }
+    .section-header { margin-bottom: 2rem; }
+    .section-header h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.15; }
+    .section-header p { font-size: 0.98rem; }
+    .page-banner { padding: 3rem 1.25rem 2.5rem; }
+    .page-banner h1 { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.1; }
+    .page-banner p { font-size: 1rem; }
+
+    .impact-preview-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .impact-preview-card { flex-direction: column; }
+    .impact-preview-photos { width: 100%; aspect-ratio: 16 / 9; }
+    .impact-preview-body { padding: 1.15rem; }
+    .impact-preview-metric { font-size: 0.73rem; line-height: 1.4; }
+    .impact-preview-body h3 { font-size: 1.2rem; }
+    .impact-preview-body p { font-size: 0.92rem; }
+    .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+    .partner-card { padding: 1.1rem 0.85rem; }
+    .partner-logo { width: 56px; height: 56px; }
+    .partner-description { font-size: 0.78rem; line-height: 1.5; }
+    .partner-card .btn { width: 100%; padding: 0.6rem 0.45rem; font-size: 0.76rem; }
+
+    .footer-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+    footer { padding: 2.75rem 1.25rem 1.5rem; }
+    .footer-section p, .footer-section a { overflow-wrap: anywhere; }
+
+    .stats-hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .stats-hero-card { padding: 1.25rem 0.75rem; }
+    .stats-hero-number { font-size: 2rem; }
+    .stats-hero-label { font-size: 0.7rem; line-height: 1.4; }
+    .stats-bar-row { grid-template-columns: minmax(0, 90px) minmax(0, 1fr) 38px; gap: 0.45rem; }
+    .stats-bar-row-label, .stats-bar-row-value { font-size: 0.72rem; }
+
+    .workshop-materials { align-items: stretch; flex-direction: column; gap: 0.75rem; }
+    .workshop-materials .btn { width: 100%; justify-content: center; }
+    .support-links .resource-btn { min-width: 0; }
+    .gallery-scroll-body { min-height: 180px; }
+}
+
+@media (max-width: 380px) {
+    .nav-container { padding-right: 0.85rem; padding-left: 0.85rem; }
+    .hero-content { padding-right: 1rem; padding-left: 1rem; }
+    .hero-buttons { flex-direction: column; }
+    .hero-buttons .btn { width: 100%; }
+    .partners-grid { grid-template-columns: minmax(0, 1fr); }
+    .footer-content { grid-template-columns: minmax(0, 1fr); }
+}
