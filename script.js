@@ -4,28 +4,52 @@
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 
-if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
+function closeMobileNav() {
+    if (!navLinks || !navToggle) return;
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+    navLinks.querySelectorAll('.nav-dropdown.open').forEach(item => {
+        item.classList.remove('open');
+        item.querySelector(':scope > a')?.setAttribute('aria-expanded', 'false');
     });
 }
 
-// ============================================
+if (navToggle && navLinks) {
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        if (!isOpen) closeMobileNav();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMobileNav();
+    });
+
+    document.addEventListener('click', event => {
+        if (!navLinks.contains(event.target) && !navToggle.contains(event.target)) {
+            closeMobileNav();
+        }
+    });
+}
+
 // Dropdown (tap-to-open on mobile, hover on desktop via CSS)
-// ============================================
 document.querySelectorAll('.nav-dropdown > a').forEach(trigger => {
-    trigger.addEventListener('click', (e) => {
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', event => {
         if (window.innerWidth <= 768) {
-            e.preventDefault();
-            trigger.parentElement.classList.toggle('open');
+            event.preventDefault();
+            const isOpen = trigger.parentElement.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
         }
     });
 });
 
-// Close mobile menu when a real link is clicked
-document.querySelectorAll('.nav-links a:not(.nav-dropdown > a)').forEach(link => {
+// Close the mobile menu when a destination link is selected
+document.querySelectorAll('#navLinks a').forEach(link => {
     link.addEventListener('click', () => {
-        if (navLinks) navLinks.classList.remove('open');
+        if (link.matches('.nav-dropdown > a')) return;
+        if (link.getAttribute('href') !== '#') closeMobileNav();
     });
 });
 
