@@ -2391,3 +2391,100 @@ footer {
     .partners-grid { grid-template-columns: minmax(0, 1fr); }
     .footer-content { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Workshop cards: keep the photo gallery and copy in a balanced layout. */
+.workshop-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.workshop-card {
+    display: flex;
+    min-width: 0;
+}
+
+.workshop-photos {
+    flex: 0 0 42%;
+    width: 42%;
+}
+
+.workshop-info {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding: 1.35rem 1.45rem;
+}
+
+.workshop-info h3 {
+    font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+    line-height: 1.25;
+    overflow-wrap: normal;
+}
+
+.workshop-description {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.workshop-materials {
+    justify-content: flex-start;
+}
+
+.workshop-card-grid.expanded .workshop-card:not(.placeholder-workshop) {
+    display: flex;
+}
+
+.workshop-card-grid.expanded .workshop-card.placeholder-workshop {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .workshop-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 980px;
+        margin-inline: auto;
+        gap: 1.25rem;
+    }
+
+    .workshop-photos {
+        flex-basis: 40%;
+        width: 40%;
+    }
+}
+
+@media (max-width: 640px) {
+    .workshop-card {
+        flex-direction: column;
+    }
+
+    .workshop-photos {
+        flex: 0 0 auto;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .workshop-info {
+        width: 100%;
+        padding: 1.1rem 1.15rem 1.25rem;
+    }
+
+    .workshop-info h3 {
+        font-size: clamp(1.15rem, 5vw, 1.35rem);
+    }
+
+    .workshop-description {
+        font-size: 0.96rem;
+    }
+
+    .workshop-materials {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .workshop-materials .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
