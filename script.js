@@ -95,15 +95,8 @@ if (slides.length && navContainer) {
 }
 
 // ============================================
-// Generic horizontal scroll-track helper
-// (used by workshop quicknav + arduino photo gallery)
+// Vertical scroll helper for the Arduino photo gallery
 // ============================================
-function scrollTrack(trackId, dir) {
-    const track = document.getElementById(trackId);
-    if (!track) return;
-    track.scrollBy({ left: dir * 220, behavior: 'smooth' });
-}
-
 function scrollTrackY(trackId, dir) {
     const track = document.getElementById(trackId);
     if (!track) return;
@@ -136,24 +129,3 @@ function goToWorkshopPhotoPage(dot, index) {
     dots.forEach((d, i) => d.classList.toggle('active', i === index));
 }
 
-// ============================================
-// Regional workshop grid — show more / jump-to-workshop
-// ============================================
-function toggleWorkshopList() {
-    const grid = document.getElementById('workshopList');
-    const btn = document.getElementById('showMoreBtn');
-    if (!grid || !btn) return;
-    grid.classList.toggle('expanded');
-    btn.textContent = grid.classList.contains('expanded') ? 'Show Fewer ↑' : 'Show All Workshops ↓';
-}
-
-function goToWorkshop(id) {
-    const grid = document.getElementById('workshopList');
-    if (grid) grid.classList.add('expanded');
-    const btn = document.getElementById('showMoreBtn');
-    if (btn) btn.textContent = 'Show Fewer ↑';
-    setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 50);
-}
